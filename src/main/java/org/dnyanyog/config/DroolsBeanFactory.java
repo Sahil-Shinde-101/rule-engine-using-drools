@@ -12,36 +12,39 @@ import org.kie.api.runtime.KieSession;
 import org.kie.internal.io.ResourceFactory;
 
 public class DroolsBeanFactory {
-	
+
 	private KieServices kieServices = KieServices.Factory.get();
 
-    public KieSession getKieSession() {
-        KieBuilder kb = kieServices.newKieBuilder(getKieFileSystem());
-        kb.buildAll(); 
+	public KieSession getKieSession() {
+		KieBuilder kb = kieServices.newKieBuilder(getKieFileSystem());
+		kb.buildAll();
 
-        // Release if needed for kie service to pull modules/rule engine for specific versions
-        ReleaseId krDefaultReleaseId = kieServices.getRepository().getDefaultReleaseId();
+		// Release if needed for kie service to pull modules/rule engine for specific
+		// versions
+		ReleaseId krDefaultReleaseId = kieServices.getRepository().getDefaultReleaseId();
 
-        // Create container/runtime for rule execution. This will act as kie session factory
-        KieContainer kieContainer = kieServices.newKieContainer(krDefaultReleaseId);
+		// Create container/runtime for rule execution. This will act as kie session
+		// factory
+		KieContainer kieContainer = kieServices.newKieContainer(krDefaultReleaseId);
 
-        return kieContainer.newKieSession();
-    }
+		return kieContainer.newKieSession();
+	}
 
-    private KieFileSystem getKieFileSystem() {
+	private KieFileSystem getKieFileSystem() {
 
-        // KIE - Knowledge is everything
-        // KieFileSystem - Represents a virtual file system where Drools resources are stored
+		// KIE - Knowledge is everything
+		// KieFileSystem - Represents a virtual file system where Drools resources are
+		// stored
 
-        KieFileSystem kieFileSystem = kieServices.newKieFileSystem();
+		KieFileSystem kieFileSystem = kieServices.newKieFileSystem();
 
-        List<String> rules = Arrays.asList("org/dnyanyog/rules/discountRules.drl");
+		List<String> rules = Arrays.asList("org/dnyanyog/rules/discountRules.drl");
 
-        for (String rule : rules) {
-            kieFileSystem.write(ResourceFactory.newClassPathResource(rule));
-        }
+		for (String rule : rules) {
+			kieFileSystem.write(ResourceFactory.newClassPathResource(rule));
+		}
 
-        return kieFileSystem;
-    }
+		return kieFileSystem;
+	}
 
 }

@@ -3,9 +3,9 @@ package org.dnyanyog.dto;
 public class Customer {
 
 	private int age;
-	
+
 	private int discount;
-	
+
 	private String gender;
 
 	public int getAge() {
@@ -31,6 +31,5 @@ public class Customer {
 	public void setGender(String gender) {
 		this.gender = gender;
 	}
-	
-	
+
 }
